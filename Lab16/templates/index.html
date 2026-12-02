@@ -13,13 +13,16 @@
         <button type="submit" class="btnupload">Upload Image</button>
     </form>
 
-    <p id="message">Testing</p>
+    <p id="message">Message</p>
 
     <h2 class="subtitle">Gallery</h2>
     <div class="gallery">
-        <div class="card">
-            <img src="{{url_for('static', filename = 'uploads/nyc.jpg')}}">
+        {% for image in images %}
+        <div class="card" id="image-{{image.id}}">
+            <img src="{{url_for('static', filename = 'uploads/' + image.filename)}}">
+            <button class="btndelete" onclick="deleteimage('{{image.id}}')">Delete</button>
         </div>
+        {% endfor %}
     </div>
     
     <script src="{{url_for('static', filename='image_uploader_script.js')}}"></script>

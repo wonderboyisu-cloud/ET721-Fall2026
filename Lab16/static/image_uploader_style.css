@@ -10,7 +10,7 @@ body{font-family: Arial, Helvetica, sans-serif; padding: 1.5rem;}
 
 #uploadForm{
     background-color: #EEE;
-    width: 1000px;
+    max-width: 1000px;
     margin: 2rem auto;
     padding: 2rem;
     border-radius: 5px;
@@ -18,7 +18,7 @@ body{font-family: Arial, Helvetica, sans-serif; padding: 1.5rem;}
 
 #imageInput, .btnupload{
     font-size: 1.2rem;
-    color: rgb(70, 70, 70)
+    color: rgb(70, 70, 70);
 }
 
 #imageInput::file-selector-button, .btnupload{
@@ -56,15 +56,23 @@ body{font-family: Arial, Helvetica, sans-serif; padding: 1.5rem;}
 
 .gallery{
     display: flex;
-    flex-wrap: wrap
+    flex-wrap: wrap;
 }
 
 .card{
-    gap: 1rem;
+    margin: 1rem;
     text-align: center;
     width: 300px;
     overflow: hidden;
     border-radius: 8px;
 }
 
-
+.btndelete{
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    background-color: crimson;
+    color: white;
+    font-weight: bolder;
+    cursor: pointer;
+}
