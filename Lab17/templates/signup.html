@@ -4,17 +4,17 @@
 
 {% block content %} 
 <h1 class="title">New User Sign-up</h1>
-<form method="post" class="signup_form" onsubmit="return validatePassword()"/>
+<form method="post" class="signup_form" onsubmit="return validatePassword()">
     <section class="form_section">
-        <input type="text" name="username" placeholder="Enter your username..." required/>
+        <input type="text" name="username" placeholder="Enter your username..." required>
     </section>
 
     <section class="form_section">
-        <input type="text" name="email" placeholder="Enter your email..." required/>
+        <input type="text" name="email" placeholder="Enter your email..." required>
     </section>
 
     <section class="form_section">
-        <input type="text" name="password" placeholder="Enter your password..." required/>
+        <input type="text" name="password" placeholder="Enter your password..." required>
     </section>
 
     <button type="submit" class="btn_signup">Sign Up</button>
@@ -28,9 +28,9 @@
 </div>
 
 <!-- display the flash message -->
-{% with messaged = get_flash_message %}
+{% with messages = get_flashed_messages() %}
     {% if messages %}
-        {% for msg in messsages %}
+        {% for msg in messages %}
             <p class="flash_msg">{{msg}}</p>
         {% endfor %}
     {% endif %}

@@ -49,14 +49,21 @@ def login():
         conn = get_db_connection()
         cursor = conn.cursor(dictionary=True)
 
-        cursor.execute("SELECT * FROM users WHERE email = %s AND password = %s", (email, password))
-        user = cursor.fetchone()
+        try:
+            # Fetch user by email only
+            cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
+            user = cursor.fetchone()
 
-        if user:
-            session['username'] = user['username']
-            return redirect(url_for("dashboard"))
-        else:
-            flash("Invalid email or password")
+            # Verify the hashed password
+            if user and check_password_hash(user['password'], password):
+                session['username'] = user['username']
+                return redirect(url_for("dashboard"))
+            
+            else:
+                flash("Invalid email or password")  
+                     
+        finally:
+            cursor.close()
             conn.close()
 
     return render_template("login.html")

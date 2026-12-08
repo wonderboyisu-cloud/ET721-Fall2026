@@ -23,9 +23,9 @@
 </div>
 
 <!-- display the flash message -->
-{% with messaged = get_flash_message %}
+{% with messages = get_flashed_messages() %}
     {% if messages %}
-        {% for msg in messsages %}
+        {% for msg in messages %}
             <p class="flash_msg">{{msg}}</p>
         {% endfor %}
     {% endif %}
