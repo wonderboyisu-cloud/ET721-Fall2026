@@ -5,7 +5,7 @@ function loadTasks() {
         .then(tasks => {
             const list = document.getElementById("taskList");
             list.innerHTML = "";
-            tasks.forEach(t => createTaskElement(t.id, t.task));
+            tasks.forEach(createTaskElement);
         })
         .catch(error => console.error("Error loading tasks:", error));
 }
@@ -22,7 +22,7 @@ function addTask() {
     fetch("/add_task", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ task: task })
+        body: JSON.stringify({task, category: document.getElementById("category").value})
     })
     .then(() => {
         input.value = "";
@@ -31,19 +31,23 @@ function addTask() {
     .catch(error => console.error("Error adding task:", error));
 }
 
-function createTaskElement(id, taskText) {
-    const list = document.getElementById("taskList");
+function createTaskElement(t) {
     const li = document.createElement("li");
-    li.textContent = taskText + " ";
-    li.classList.add("task-item");
-
-    const btn = document.createElement("button");
-    btn.innerHTML = "&#10060;";
-    btn.onclick = () => deleteTask(id);
-    btn.classList.add("btn-delete-item");
-
-    li.appendChild(btn);
-    list.appendChild(li);
+    li.className = "task-item";
+    li.textContent = `${t.done ? "✅ " : ""}${t.task} [${t.category}] `;
+    const button = (label, action) => {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.onclick = action;
+        li.appendChild(b);
+    };
+    const update = data => fetch("/update_task", {method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({id: t.id, ...data})}).then(loadTasks);
+    button(t.done ? "Undo" : "Complete", () => update({done: !t.done}));
+    button("Edit", () => { const text = prompt("Edit task", t.task); if (text) update({task: text}); });
+    button("❌", () => deleteTask(t.id));
+    document.getElementById("taskList").appendChild(li);
 }
 
 function deleteTask(id) {

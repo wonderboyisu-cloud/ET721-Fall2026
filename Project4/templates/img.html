@@ -8,6 +8,7 @@
 </head>
 <body>
     <h1 class="title">Uploader Image App by Isaam Shah</h1>
+    <a href="/dashboard">Dashboard</a>
     <form id="uploadForm">
         <input type="file" name="image" id="imageInput" required>
         <button type="submit" class="btnupload">Upload Image</button>
@@ -20,6 +21,7 @@
         {% for image in images %}
         <div class="card" id="image-{{image.id}}">
             <img src="{{url_for('static', filename = 'uploads/' + image.filename)}}">
+            <a href="{{url_for('static', filename='uploads/' + image.filename)}}" download>Download</a>
             <button class="btndelete" onclick="deleteimage('{{image.id}}')">Delete</button>
         </div>
         {% endfor %}

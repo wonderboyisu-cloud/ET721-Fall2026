@@ -2,13 +2,11 @@
 {% block title %}My blog{% endblock %}
 {% block msg %}Isaam Shah blog{% endblock %}
 {% block content %}
+<p><a href="/dashboard">Dashboard</a> | <a href="/blogs">All blogs</a></p>
 <h2 class="subtitle">Create a Blog</h2>
 <form method="POST" action="/add_blog">
-    <input type="text" name="username" placeholder="Type username..."required>
-    <input type="email" name="email" placeholder="Type your email..." required>
     <input type="text" name="title" placeholder="What is the Blog Title...?" required>
-    <textarea name="content" placeholder="Write your blog..." required>
-    </textarea>
+    <textarea name="content" placeholder="Write your blog..." required></textarea>
     <button type="submit">Submit</button>
 </form>
 {% endblock %}

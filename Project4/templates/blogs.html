@@ -2,12 +2,16 @@
 {%block title%}All blogs {%endblock%}
 {%block msg%} Isaam Shah all blogs {%endblock%}
 {%block content%}
+<p><a href="/dashboard">Dashboard</a> | <a href="/blogindex">New post</a></p>
 {%for blog in blogs%}
 <div class="blogseparator">
     <h3>{{blog[2]}}</h3>
     <p><strong>By: {{blog[1]}}</strong></p>
     <p>{{blog[3]}}</p>
     <p><em>Posted on {{blog[4]}}</em></p>
+    <form method="post" action="/like/{{blog[0]}}"><button>Like ({{likes.get(blog[0], 0)}})</button></form>
+    {% for c in comments if c[0] == blog[0] %}<p><b>{{c[1]}}:</b> {{c[2]}}</p>{% endfor %}
+    <form method="post" action="/comment/{{blog[0]}}"><input name="body" placeholder="Add a comment" required><button>Comment</button></form>
 </div>
 {%endfor%}
 {%endblock%}

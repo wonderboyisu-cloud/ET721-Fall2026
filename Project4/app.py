@@ -28,7 +28,7 @@ auth_db_config = {
     "host" : "127.0.0.1",
     "user" : "flaskuser",
     "password" : "password123",
-    "database" : "flask_auth"
+    "database" : "student_app"
 }
 
 # connect to the database
@@ -64,6 +64,7 @@ def login():
             # Verify the hashed password
             if user and check_password_hash(user['password'], password):
                 session['username'] = user['username']
+                session['user_id'] = user['userid']
                 return redirect(url_for("dashboard"))
             
             else:
@@ -138,7 +139,7 @@ Todo Page
 app.config['MYSQL_HOST'] = '127.0.0.1'
 app.config['MYSQL_USER'] = 'flaskuser'
 app.config['MYSQL_PASSWORD'] = 'password123'
-app.config['MYSQL_DB'] = 'todo_db'
+app.config['MYSQL_DB'] = 'student_app'
 
 # Database Connection
 todo_db = mysql.connector.connect(
@@ -175,7 +176,7 @@ def add_task():
     
     if task:
         cursor = todo_db.cursor()
-        cursor.execute("INSERT INTO tasks (task) VALUES (%s)", (task,))
+        cursor.execute("INSERT INTO tasks (task, category) VALUES (%s,%s)", (task, data.get("category") or "Academic"))
         todo_db.commit()
         cursor.close()
         return jsonify({"status": "success"})
@@ -208,7 +209,7 @@ def blog_get_db_connection():
         host = "127.0.0.1",
         user = 'flaskuser',
         password = 'password123',
-        database = "blogDB"
+        database = "student_app"
     )
 
 
@@ -228,36 +229,14 @@ def blogs():
     # get all the data and store them in 'data'
     data = cursor.fetchall()
     
-    return render_template('blogs.html', blogs = data)
+    likes = dict(blog_run("SELECT blog_id, COUNT(*) FROM likes GROUP BY blog_id"))
+    comments = blog_run("SELECT blog_id, username, body FROM comments")
+    return render_template('blogs.html', blogs=data, likes=likes, comments=comments)
 
-@app.route('/add_blog', methods =['GET', 'POST'])
+@app.route('/add_blog', methods=['POST'])
 def add_blog():
-    username = request.form['username']
-    email = request.form['email']
-    title = request.form['title']
-    content = request.form['content']
-
-    connection = blog_get_db_connection()
-    try:
-        cursor = connection.cursor()
-        try:
-            # insert into table users
-            cursor.execute("INSERT INTO users(username, email) VALUES(%s, %s)", (username,email))
-            
-            connection.commit()
-
-            # store the id of the last row that was inserted into the database
-            user_id = cursor.lastrowid
-
-            # insert data into table blog
-            cursor.execute("INSERT INTO blog(user_id, title, content) VALUES(%s, %s, %s)", (user_id, title, content))
-            connection.commit()
-        finally:
-            cursor.close()
-    finally:
-        connection.close()
-
-
+    blog_run("INSERT INTO blog(user_id, title, content) VALUES(%s,%s,%s)",
+             (session['user_id'], request.form['title'], request.form['content']))
     return redirect(url_for('blogs'))
 
 
@@ -282,7 +261,7 @@ img_db_config = {
     'host':'localhost',
     'user':'flaskuser',
     'password' : 'password123',
-    'database' : 'images_app'
+    'database' : 'student_app'
 }
 
 def img_get_db_connection():
@@ -299,7 +278,7 @@ def allowed_file(filename):
 def img():
     conn = img_get_db_connection()
     cursor = conn.cursor(dictionary=True)
-    cursor.execute('SELECT * FROM images ORDER BY uploaded_at DESC')
+    cursor.execute('SELECT * FROM images ORDER BY uploaded_at ASC, id ASC')
     images = cursor.fetchall()
     cursor.close()
     conn.close()
@@ -378,6 +357,43 @@ def delete_image(id):
 RUN APP
 ----------------------
 """
+@app.before_request
+def require_login():
+    if request.endpoint not in ('home','login','signup','static') and 'user_id' not in session:
+        return redirect(url_for('login'))
+
+@app.route('/update_task', methods=['POST'])
+def update_task():
+    d = request.get_json()
+    cur = todo_db.cursor()
+    cur.execute("UPDATE tasks SET task=COALESCE(%s,task), category=COALESCE(%s,category), done=COALESCE(%s,done) WHERE id=%s",
+                (d.get('task'), d.get('category'), d.get('done'), d['id']))
+    todo_db.commit()
+    cur.close()
+    return jsonify({"status": "updated"})
+
+def blog_run(sql, args=()):
+    conn = blog_get_db_connection()
+    cur = conn.cursor()
+    cur.execute(sql, args)
+    rows = cur.fetchall() if cur.description else cur.rowcount
+    conn.commit()
+    conn.close()
+    return rows
+
+@app.route('/like/<int:id>', methods=['POST'])
+def like(id):
+    args = (id, session['username'])
+    if not blog_run("DELETE FROM likes WHERE blog_id=%s AND username=%s", args):
+        blog_run("INSERT INTO likes VALUES(%s,%s)", args)
+    return redirect(url_for('blogs'))
+
+@app.route('/comment/<int:id>', methods=['POST'])
+def comment(id):
+    blog_run("INSERT INTO comments(blog_id,username,body) VALUES(%s,%s,%s)",
+             (id, session['username'], request.form['body']))
+    return redirect(url_for('blogs'))
+
 if __name__ == "__main__":
     app.run(debug=True)
 
