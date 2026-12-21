@@ -14,9 +14,13 @@ app = Flask(__name__)
 
 """
 ----------------------
-MYSQL CONFIGURATION
+Login, Signup and Dashboard Page
 ----------------------
 """
+
+# ----------------------
+# MYSQL CONFIGURATION
+# ----------------------
 app.secret_key = "dev_secret_key"
 auth_db_config = {
     "host" : "127.0.0.1",
@@ -29,21 +33,18 @@ auth_db_config = {
 def auth_get_db_connection():
     return mysql.connector.connect(**auth_db_config)
 
-"""
-----------------------
-LOADING PAGE
-----------------------
-"""
+
+# ----------------------
+# LOADING PAGE
+# ----------------------
 @app.route('/')
 def home():
     return redirect(url_for('login'))
 
 
-"""
-----------------------
-LOGIN ROUTE
-----------------------
-"""
+# ----------------------
+# LOGIN ROUTE
+# ----------------------
 @app.route('/login', methods = ['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -73,11 +74,9 @@ def login():
     return render_template("login.html")
 
 
-"""
-----------------------
-DASHBOARD ROUTE
-----------------------
-"""
+# ----------------------
+# DASHBOARD ROUTE
+# ----------------------
 @app.route('/dashboard')
 def dashboard():
     if 'username' in session:
@@ -85,21 +84,18 @@ def dashboard():
     return redirect(url_for('login'))
 
 
-"""
-----------------------
-LOGOUT ROUTE
-----------------------
-"""
+# ----------------------
+# LOGOUT ROUTE
+# ----------------------
 @app.route('/logout')
 def logout():
     session.clear()
     return redirect(url_for('login'))
 
-"""
-----------------------
-SIGNUP ROUTE
-----------------------
-"""
+
+# ----------------------
+# SIGNUP ROUTE
+# ----------------------
 @app.route('/signup', methods = ['GET', 'POST'])
 def signup():
     if request.method == "POST":
@@ -130,7 +126,7 @@ def signup():
 
 """
 ----------------------
-Todo route
+Todo Page
 ----------------------
 """
 
@@ -198,24 +194,23 @@ def delete_task():
     return jsonify({"status": "deleted"})
 
 
-# -------------------------
-# Image Route
-# -------------------------
 """
--------------------
-file configuration
--------------------
+----------------------
+Image Upload Page
+----------------------
 """
+
+# -------------------------
+# file configuration
+# -------------------------
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['MAX_CONTENT_LENGTH'] = 16*1024*1024
 
 ALLOWED_EXTENTIONS = {'png', 'jpg', 'jpeg', 'gif'}
 
-"""
--------------------
-MYSQL Connection
--------------------
-"""
+# -------------------------
+# MYSQL Connection
+# -------------------------
 img_db_config = {
     'host':'localhost',
     'user':'flaskuser',
@@ -229,11 +224,10 @@ def img_get_db_connection():
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.',1)[1].lower() in ALLOWED_EXTENTIONS
 
-"""
--------------------
-LOADING PAGE
--------------------
-"""
+
+# -------------------
+# LOADING PAGE
+# -------------------
 @app.route('/img')
 def img():
     conn = img_get_db_connection()
@@ -244,11 +238,9 @@ def img():
     conn.close()
     return render_template('img.html', images=images)
 
-"""
--------------------
-Upload image route 
--------------------
-"""
+# -------------------
+# Upload image route 
+# -------------------
 @app.route('/upload', methods = ['POST'])
 def upload():
     if 'image' not in request.files:
@@ -284,11 +276,9 @@ def upload():
 
     return jsonify({"error" : "Invalid file type"}), 400
 
-"""
--------------------
-DELETE IMAGE ROUTE 
--------------------
-"""
+# -------------------
+# DELETE IMAGE ROUTE 
+# -------------------
 @app.route('/delete/<int:id>', methods = ['DELETE'])
 def delete_image(id):
     conn = img_get_db_connection()
