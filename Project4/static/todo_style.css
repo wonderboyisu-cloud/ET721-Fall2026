@@ -72,3 +72,114 @@
     transform: scale(1.1);
     font-weight: bold;
 }
+
+/*category dropdown*/
+#category{
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+    border: none;
+    border-radius: 5px;
+}
+
+/*complete and edit buttons*/
+.task-item button{
+    margin-left: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    border: none;
+    border-radius: 5px;
+    background-color: darkblue;
+    color: aliceblue;
+    cursor: pointer;
+}
+
+.task-item button:hover{
+    background-color: crimson;
+}
+
+.task-item button:last-child{
+    background-color: white;
+}
+
+/*app look*/
+body{
+    margin: 0;
+    min-height: 100vh;
+    padding: 0 1rem;
+    background: #e8eefc;
+    font-family: system-ui, Arial, sans-serif;
+}
+
+input, select, textarea{
+    font: inherit;
+    border: 1px solid #c9d4ee !important;
+    border-radius: 12px !important;
+    padding: 0.8rem 1rem !important;
+}
+
+button{
+    border-radius: 12px !important;
+    min-height: 44px;
+}
+
+.footer{
+    background: none;
+    color: #667;
+    padding: 1rem;
+}
+
+h1.title{
+    background: darkblue;
+    color: white;
+    margin: 0 -1rem 1.5rem;
+    padding: 1rem;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+header.title h1{
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.maincontainer{
+    width: 100%;
+    max-width: 600px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background: white;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 139, 0.12);
+}
+
+.maincontainer h1.title{
+    margin: -1.5rem -1.5rem 1.5rem;
+    border-radius: 20px 20px 0 0;
+}
+
+#taskInput, #category{background: aliceblue;}
+
+#taskList{background: none; padding: 0;}
+
+.task-item{
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+/*links as buttons*/
+a:not(ol a){
+    display: inline-block !important;
+    padding: 0.6rem 1.2rem;
+    margin: 0.25rem 0;
+    background-color: darkblue;
+    color: white !important;
+    border-radius: 12px;
+    font-weight: bolder;
+    text-decoration: none;
+}
+
+a:not(ol a):hover{
+    background-color: crimson;
+}

@@ -1,0 +1,159 @@
+*{box-sizing: border-box;}
+
+.maincontainer {
+    background-color: aliceblue;
+    width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    font-size: 18px;
+}
+
+.footer{
+    background-color: rgb(10, 10, 10);
+    color: aliceblue;
+    padding: 2rem;
+    text-align: center;
+
+}
+
+.title {
+    text-align: center;
+    color: darkblue;
+}
+
+.form_section{
+    margin-bottom: 1rem;
+}
+
+.form_section input{
+    padding: 0.5rem;
+    width: 100%;
+    border: none;
+}
+
+.btn_login, .btn_signup {
+    background-color: darkblue;
+    color: whitesmoke;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    transition: ease 500ms
+}
+
+.btn_login:hover, .btn_signup:hover {
+    background-color: crimson;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+.signup_div {
+    margin-top: 3rem;
+    color: darkblue;
+}
+
+.signup_div p a{
+    color: forestgreen;
+    font-size: 1.1rem;
+}
+
+.signup_div p a:hover{
+    color: crimson;
+}
+
+/*dashboard links*/
+ol a{
+    color: darkblue;
+    font-weight: bolder;
+}
+
+ol a:hover{
+    color: crimson;
+}
+
+.flash_msg{
+    text-align: center;
+    color: crimson;
+}
+
+/*app look*/
+body{
+    margin: 0;
+    min-height: 100vh;
+    padding: 0 1rem;
+    background: #e8eefc;
+    font-family: system-ui, Arial, sans-serif;
+}
+
+input, select, textarea{
+    font: inherit;
+    border: 1px solid #c9d4ee !important;
+    border-radius: 12px !important;
+    padding: 0.8rem 1rem !important;
+}
+
+button{
+    border-radius: 12px !important;
+    min-height: 44px;
+}
+
+.footer{
+    background: none;
+    color: #667;
+    padding: 1rem;
+}
+
+h1.title{
+    background: darkblue;
+    color: white;
+    margin: 0 -1rem 1.5rem;
+    padding: 1rem;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+header.title h1{
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.maincontainer{
+    width: 100%;
+    max-width: 600px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background: white;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 139, 0.12);
+}
+
+.maincontainer h1.title{
+    margin: -1.5rem -1.5rem 1.5rem;
+    border-radius: 20px 20px 0 0;
+}
+
+ol{padding: 0;}
+
+ol a{
+    display: block;
+    padding: 1.2rem;
+    background: aliceblue;
+    border-radius: 16px;
+    text-decoration: none;
+}
+
+/*links as buttons*/
+a:not(ol a){
+    display: inline-block !important;
+    padding: 0.6rem 1.2rem;
+    margin: 0.25rem 0;
+    background-color: darkblue;
+    color: white !important;
+    border-radius: 12px;
+    font-weight: bolder;
+    text-decoration: none;
+}
+
+a:not(ol a):hover{
+    background-color: crimson;
+}

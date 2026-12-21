@@ -76,3 +76,81 @@ body{font-family: Arial, Helvetica, sans-serif; padding: 1.5rem;}
     font-weight: bolder;
     cursor: pointer;
 }
+
+/*download link*/
+.card a{
+    display: block;
+    margin: 0.5rem 0;
+    color: darkblue;
+}
+
+/*app look*/
+body{
+    margin: 0;
+    min-height: 100vh;
+    padding: 0 1rem;
+    background: #e8eefc;
+    font-family: system-ui, Arial, sans-serif;
+}
+
+input, select, textarea{
+    font: inherit;
+    border: 1px solid #c9d4ee !important;
+    border-radius: 12px !important;
+    padding: 0.8rem 1rem !important;
+}
+
+button{
+    border-radius: 12px !important;
+    min-height: 44px;
+}
+
+.footer{
+    background: none;
+    color: #667;
+    padding: 1rem;
+}
+
+h1.title{
+    background: darkblue;
+    color: white;
+    margin: 0 -1rem 1.5rem;
+    padding: 1rem;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+header.title h1{
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+#uploadForm, .card{
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 139, 0.12);
+}
+
+.card{padding: 0.75rem;}
+
+.card img{
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/*links as buttons*/
+a:not(ol a){
+    display: inline-block !important;
+    padding: 0.6rem 1.2rem;
+    margin: 0.25rem 0;
+    background-color: darkblue;
+    color: white !important;
+    border-radius: 12px;
+    font-weight: bolder;
+    text-decoration: none;
+}
+
+a:not(ol a):hover{
+    background-color: crimson;
+}
